@@ -1,0 +1,14 @@
+1. up
+   Shows whether each target is alive (1 = up, 0 = down).
+ 
+2. 100 - (avg(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)
+   CPU usage in percent: 100 minus the average idle CPU time.
+ 
+3. (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100
+   Memory usage in percent: used memory out of total memory.
+ 
+4. 100 - ((node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) * 100)
+   Disk usage in percent on the root (/) disk.
+ 
+5. rate(node_network_receive_bytes_total{device!="lo"}[5m])
+   Incoming network traffic in bytes per second, excluding loopback.
